@@ -1,0 +1,243 @@
+/* ==========================================================================
+   Gatherly — Responsive & Accessibility Media Queries
+   Targets: 1440px Desktop, 1024px Laptop/Tablet, 768px Tablet, 390px & 360px Mobile
+   ========================================================================== */
+
+/* 1. Tablet & Small Laptop Breakpoint (<= 1160px / 1024px) */
+@media (max-width: 1160px) {
+  .header-inner {
+    gap: 0.85rem;
+  }
+
+  .nav-list {
+    gap: 0.85rem;
+  }
+
+  .nav-link {
+    font-size: 0.875rem;
+  }
+
+  .header-actions .btn {
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-copy {
+    padding-right: 0;
+  }
+
+  .featured-editorial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .speakers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .categories-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .details-layout,
+  .form-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .details-sidebar {
+    position: static;
+  }
+
+  .newsletter-box {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric-cell:nth-child(2) {
+    border-right: none;
+  }
+
+  .metric-cell:nth-child(1),
+  .metric-cell:nth-child(2) {
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
+/* 2. Mobile & Narrow Tablet Breakpoint (<= 880px / 768px) */
+@media (max-width: 880px) {
+  .container {
+    padding-left: 1.125rem;
+    padding-right: 1.125rem;
+  }
+
+  .section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .header-inner {
+    min-height: 64px;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .primary-nav {
+    display: none;
+    width: 100%;
+    order: 4;
+    padding: 0.75rem 0 0.5rem 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .primary-nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .nav-link {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .events-grid,
+  .numbered-grid,
+  .speakers-grid,
+  .testimonials-grid,
+  .registrations-grid,
+  .two-col-split,
+  .form-grid-2,
+  .filter-grid,
+  .category-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compact-feature-card {
+    grid-template-columns: 1fr;
+  }
+
+  .compact-feature-thumb {
+    width: 100%;
+    height: 180px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .footer-links-wrap {
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .form-card {
+    padding: 1.25rem;
+  }
+
+  .newsletter-box {
+    padding: 1.5rem;
+  }
+}
+
+/* 3. Small Mobile Screens (<= 480px — supports 360px and 390px cleanly) */
+@media (max-width: 480px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .header-actions .btn-primary {
+    display: none;
+  }
+
+  .metrics-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .metric-cell:last-child {
+    border-bottom: none;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .event-card-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .event-card-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Reduced Motion Accessibility Support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register for an Event — Gatherly</title>
+    <meta
+      name="description"
+      content="Complete your participant registration for upcoming Gatherly events and workshops with automatic draft saving."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/gatherly-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-wordmark" href="index.html">Gatherly</a>
+
+        <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="index.html">Home</a></li>
+            <li><a class="nav-link" href="events.html">Explore Events</a></li>
+            <li><a class="nav-link" href="events.html?kind=workshop">Workshops</a></li>
+            <li><a class="nav-link" href="about.html">About</a></li>
+            <li><a class="nav-link" href="contact.html">Contact</a></li>
+            <li><a class="nav-link" href="my-registrations.html">My Registrations</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="btn btn-ghost"
+            id="theme-toggle-btn"
+            aria-pressed="false"
+            aria-label="Toggle color theme"
+          >
+            Dark Mode
+          </button>
+          <a class="btn btn-primary" href="register.html" aria-current="page">Register Now</a>
+          <button
+            type="button"
+            class="nav-toggle"
+            id="mobile-nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div
+      id="offline-status-banner"
+      class="container notice-banner notice-warning hidden"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <main id="main-content">
+      <section class="page-banner">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Event Registration</span>
+          </nav>
+          <h1>Participant Registration</h1>
+          <p class="lead-copy">
+            Reserve seats for an upcoming workshop or colloquium. Non-sensitive draft inputs are saved automatically during your session.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <!-- Confirmation Screen (shown after validated submit) -->
+          <section
+            id="registration-confirmation"
+            class="hidden"
+            aria-live="polite"
+            aria-label="Registration confirmation"
+          ></section>
+
+          <div id="registration-form-wrapper">
+            <div id="draft-restored-banner" class="notice-banner draft-bar hidden" role="status">
+              <span>Saved session draft restored (passwords are never stored).</span>
+              <button type="button" class="btn btn-ghost" id="clear-draft-btn">
+                Clear Saved Draft
+              </button>
+            </div>
+
+            <div class="form-layout">
+              <form id="registration-form" class="form-card" novalidate>
+                <h2>Attendee &amp; Session Details</h2>
+                <div id="reg-form-alert" class="hidden" role="alert"></div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="reg-fullname">Full Name *</label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      id="reg-fullname"
+                      name="fullName"
+                      autocomplete="name"
+                      placeholder="Aarav Sharma"
+                      aria-describedby="err-fullname"
+                    />
+                    <span class="field-error" id="err-fullname" role="alert"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="reg-email">Email Address *</label>
+                    <input
+                      class="form-control"
+                      type="email"
+                      id="reg-email"
+                      name="email"
+                      autocomplete="email"
+                      placeholder="aarav@example.in"
+                      aria-describedby="err-email"
+                    />
+                    <span class="field-error" id="err-email" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="reg-phone">Indian Mobile Number *</label>
+                    <input
+                      class="form-control"
+                      type="tel"
+                      id="reg-phone"
+                      name="phone"
+                      autocomplete="tel"
+                      placeholder="+91 9876543210"
+                      aria-describedby="hint-phone err-phone"
+                    />
+                    <span class="field-hint" id="hint-phone">
+                      10 digits starting with 6–9 (optional +91 country code).
+                    </span>
+                    <span class="field-error" id="err-phone" role="alert"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="reg-dob">Date of Birth *</label>
+                    <input
+                      class="form-control"
+                      type="date"
+                      id="reg-dob"
+                      name="dob"
+                      autocomplete="bday"
+                      aria-describedby="err-dob"
+                    />
+                    <span class="field-error" id="err-dob" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="reg-gender">Gender *</label>
+                    <select
+                      class="form-control"
+                      id="reg-gender"
+                      name="gender"
+                      aria-describedby="err-gender"
+                    >
+                      <option value="">Select gender...</option>
+                      <option value="female">Female</option>
+                      <option value="male">Male</option>
+                      <option value="non-binary">Non-binary</option>
+                      <option value="prefer-not-to-say">Prefer not to say</option>
+                    </select>
+                    <span class="field-error" id="err-gender" role="alert"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="reg-seats">Number of Seats *</label>
+                    <input
+                      class="form-control"
+                      type="number"
+                      id="reg-seats"
+                      name="seats"
+                      min="1"
+                      step="1"
+                      value="1"
+                      aria-describedby="hint-seats err-seats"
+                    />
+                    <span class="field-hint" id="hint-seats">
+                      Positive integer up to remaining event capacity.
+                    </span>
+                    <span class="field-error" id="err-seats" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="reg-event">Event Selection *</label>
+                  <select
+                    class="form-control"
+                    id="reg-event"
+                    name="eventId"
+                    aria-describedby="err-event"
+                  >
+                    <option value="">Loading events...</option>
+                  </select>
+                  <span class="field-error" id="err-event" role="alert"></span>
+                </div>
+
+                <fieldset class="form-fieldset">
+                  <legend>Attendance Type *</legend>
+                  <div class="choice-group">
+                    <label class="choice-label">
+                      <input type="radio" name="attendanceType" value="In-Person" />
+                      <span>In-Person Venue Attendance</span>
+                    </label>
+                    <label class="choice-label">
+                      <input type="radio" name="attendanceType" value="Online" />
+                      <span>Online Live Stream</span>
+                    </label>
+                  </div>
+                  <span class="field-error" id="err-attendance" role="alert"></span>
+                </fieldset>
+
+                <fieldset class="form-fieldset">
+                  <legend>Dietary Preferences (Optional)</legend>
+                  <div class="choice-group">
+                    <label class="choice-label">
+                      <input type="checkbox" name="dietary" value="Vegetarian" />
+                      <span>Vegetarian</span>
+                    </label>
+                    <label class="choice-label">
+                      <input type="checkbox" name="dietary" value="Vegan" />
+                      <span>Vegan</span>
+                    </label>
+                    <label class="choice-label">
+                      <input type="checkbox" name="dietary" value="Gluten-Free" />
+                      <span>Gluten-Free</span>
+                    </label>
+                    <label class="choice-label">
+                      <input type="checkbox" name="dietary" value="Nut-Free" />
+                      <span>Nut-Free</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="reg-password">Attendee Passphrase *</label>
+                    <input
+                      class="form-control"
+                      type="password"
+                      id="reg-password"
+                      name="password"
+                      autocomplete="new-password"
+                      aria-describedby="hint-password err-password"
+                    />
+                    <span class="field-hint" id="hint-password">
+                      Min 8 chars with uppercase, lowercase, number, and symbol. Never stored in browser storage.
+                    </span>
+                    <span class="field-error" id="err-password" role="alert"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="reg-confirm-password">Confirm Passphrase *</label>
+                    <input
+                      class="form-control"
+                      type="password"
+                      id="reg-confirm-password"
+                      name="confirmPassword"
+                      autocomplete="new-password"
+                      aria-describedby="err-confirm-password"
+                    />
+                    <span class="field-error" id="err-confirm-password" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="choice-label">
+                    <input
+                      type="checkbox"
+                      id="reg-terms"
+                      name="terms"
+                      aria-describedby="err-terms"
+                    />
+                    <span>
+                      I accept the Gatherly participant terms, code of conduct, and understand this is a local browser demonstration. *
+                    </span>
+                  </label>
+                  <span class="field-error" id="err-terms" role="alert"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Complete Registration</button>
+              </form>
+
+              <aside class="details-sidebar" id="reg-summary-panel" aria-label="Selected event summary">
+                <h2>Registration Summary</h2>
+                <p class="lead-copy">Loading selected event summary...</p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <a class="brand-wordmark" href="index.html">Gatherly</a>
+            <p class="lead-copy">
+              Independent conferences, hands-on workshops, and practitioner roundtables curated across
+              India and online.
+            </p>
+          </div>
+          <div class="footer-links-wrap">
+            <div class="footer-col">
+              <h3>Discover</h3>
+              <ul>
+                <li><a href="events.html">Explore Events</a></li>
+                <li><a href="events.html?kind=workshop">Workshops</a></li>
+                <li><a href="events.html?category=Design">Design Track</a></li>
+                <li><a href="events.html?category=Technology">Technology Track</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3>Participants</h3>
+              <ul>
+                <li><a href="register.html">Register Now</a></li>
+                <li><a href="my-registrations.html">My Registrations</a></li>
+                <li><a href="event-details.html">Featured Program</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3>Organization</h3>
+              <ul>
+                <li><a href="about.html">About Gatherly</a></li>
+                <li><a href="contact.html">Contact &amp; Host</a></li>
+                <li><a href="contact.html?inquiry=host">Host an Event</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Gatherly Events &amp; Workshops. All rights reserved.</p>
+          <p>Frontend Portal Demonstration — Native HTML5, CSS3 &amp; Vanilla JavaScript</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/events.js" defer></script>
+    <script src="js/registration.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

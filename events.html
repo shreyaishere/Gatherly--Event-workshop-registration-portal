@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore Events &amp; Workshops — Gatherly</title>
+    <meta
+      name="description"
+      content="Search, filter, and sort upcoming Gatherly conferences, workshops, and online seminars by category, format, date, and fee."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/gatherly-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-wordmark" href="index.html">Gatherly</a>
+
+        <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="index.html">Home</a></li>
+            <li><a class="nav-link" href="events.html" aria-current="page">Explore Events</a></li>
+            <li><a class="nav-link" href="events.html?kind=workshop">Workshops</a></li>
+            <li><a class="nav-link" href="about.html">About</a></li>
+            <li><a class="nav-link" href="contact.html">Contact</a></li>
+            <li><a class="nav-link" href="my-registrations.html">My Registrations</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="btn btn-ghost"
+            id="theme-toggle-btn"
+            aria-pressed="false"
+            aria-label="Toggle color theme"
+          >
+            Dark Mode
+          </button>
+          <a class="btn btn-primary" href="register.html">Register Now</a>
+          <button
+            type="button"
+            class="nav-toggle"
+            id="mobile-nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div
+      id="offline-status-banner"
+      class="container notice-banner notice-warning hidden"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <main id="main-content">
+      <section class="page-banner">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Explore Events</span>
+          </nav>
+          <h1>Explore Upcoming Events &amp; Workshops</h1>
+          <p class="lead-copy">
+            Filter dynamically by track, attendance format, month, or registration fee without page reloads.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-tight" aria-label="Event discovery catalog">
+        <div class="container">
+          <div id="explore-kind-banner" class="notice-banner draft-bar hidden">
+            <span>Showing hands-on Workshops only.</span>
+            <button type="button" class="btn btn-ghost" id="clear-workshop-filter-btn">
+              Show All Events &amp; Colloquia
+            </button>
+          </div>
+
+          <form class="filter-toolbar" id="events-filter-form" aria-label="Filter and sort events">
+            <div class="filter-grid">
+              <div>
+                <label class="form-label" for="filter-search">Search title, speaker, or city</label>
+                <input
+                  class="form-control"
+                  type="search"
+                  id="filter-search"
+                  name="q"
+                  placeholder="e.g., Typography, Mumbai, Priya..."
+                />
+              </div>
+
+              <div>
+                <label class="form-label" for="filter-category">Category</label>
+                <select class="form-control" id="filter-category" name="category">
+                  <option value="all">All Categories</option>
+                  <option value="Technology">Technology</option>
+                  <option value="Business">Business</option>
+                  <option value="Design">Design</option>
+                  <option value="Photography">Photography</option>
+                  <option value="Marketing">Marketing</option>
+                  <option value="Personal Development">Personal Development</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="form-label" for="filter-type">Event Type</label>
+                <select class="form-control" id="filter-type" name="eventType">
+                  <option value="all">All Formats</option>
+                  <option value="Offline">Offline (In-Person)</option>
+                  <option value="Online">Online (Live Stream)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="form-label" for="filter-date">Month</label>
+                <select class="form-control" id="filter-date" name="date">
+                  <option value="all">All Dates</option>
+                  <option value="2026-12">December 2026</option>
+                  <option value="2027-01">January 2027</option>
+                  <option value="2027-02">February 2027</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="form-label" for="filter-sort">Sort By</label>
+                <select class="form-control" id="filter-sort" name="sort">
+                  <option value="date-asc">Date: Earliest</option>
+                  <option value="date-desc">Date: Latest</option>
+                  <option value="fee-asc">Fee: Low to High</option>
+                  <option value="fee-desc">Fee: High to Low</option>
+                  <option value="seats-desc">Most Seats Left</option>
+                </select>
+              </div>
+            </div>
+          </form>
+
+          <div class="results-bar">
+            <p id="explore-results-count" class="eyebrow" role="status" aria-live="polite">
+              Loading catalog...
+            </p>
+            <button type="button" class="btn btn-secondary" id="filter-reset-btn">
+              Reset Filters
+            </button>
+          </div>
+
+          <div id="explore-events-container"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <a class="brand-wordmark" href="index.html">Gatherly</a>
+            <p class="lead-copy">
+              Independent conferences, hands-on workshops, and practitioner roundtables curated across
+              India and online.
+            </p>
+          </div>
+          <div class="footer-links-wrap">
+            <div class="footer-col">
+              <h3>Discover</h3>
+              <ul>
+                <li><a href="events.html">Explore Events</a></li>
+                <li><a href="events.html?kind=workshop">Workshops</a></li>
+                <li><a href="events.html?category=Design">Design Track</a></li>
+                <li><a href="events.html?category=Technology">Technology Track</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3>Participants</h3>
+              <ul>
+                <li><a href="register.html">Register Now</a></li>
+                <li><a href="my-registrations.html">My Registrations</a></li>
+                <li><a href="event-details.html">Featured Program</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3>Organization</h3>
+              <ul>
+                <li><a href="about.html">About Gatherly</a></li>
+                <li><a href="contact.html">Contact &amp; Host</a></li>
+                <li><a href="contact.html?inquiry=host">Host an Event</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Gatherly Events &amp; Workshops. All rights reserved.</p>
+          <p>Frontend Portal Demonstration — Native HTML5, CSS3 &amp; Vanilla JavaScript</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/events.js" defer></script>
+    <script src="js/registration.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

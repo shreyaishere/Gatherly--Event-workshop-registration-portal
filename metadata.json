@@ -1,0 +1,6 @@
+{
+  "name": "Gatherly — Events & Workshops Portal",
+  "description": "An editorial event discovery and workshop registration portal built with semantic HTML5, custom CSS3, vanilla ES6+ JavaScript, local JSON AJAX loading, browser storage, and an accessible jQuery FAQ component.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

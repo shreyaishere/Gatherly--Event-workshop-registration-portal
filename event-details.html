@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Details — Gatherly</title>
+    <meta
+      name="description"
+      content="Inspect full session schedule, instructor biography, learning outcomes, venue details, and seat availability."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/gatherly-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-wordmark" href="index.html">Gatherly</a>
+
+        <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="index.html">Home</a></li>
+            <li><a class="nav-link" href="events.html">Explore Events</a></li>
+            <li><a class="nav-link" href="events.html?kind=workshop">Workshops</a></li>
+            <li><a class="nav-link" href="about.html">About</a></li>
+            <li><a class="nav-link" href="contact.html">Contact</a></li>
+            <li><a class="nav-link" href="my-registrations.html">My Registrations</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="btn btn-ghost"
+            id="theme-toggle-btn"
+            aria-pressed="false"
+            aria-label="Toggle color theme"
+          >
+            Dark Mode
+          </button>
+          <a class="btn btn-primary" href="register.html">Register Now</a>
+          <button
+            type="button"
+            class="nav-toggle"
+            id="mobile-nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div
+      id="offline-status-banner"
+      class="container notice-banner notice-warning hidden"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <main id="main-content">
+      <section class="page-banner">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="events.html">Explore Events</a>
+            <span aria-hidden="true">/</span>
+            <span id="breadcrumb-event-title" aria-current="page">Event Details</span>
+          </nav>
+          <button type="button" class="btn btn-secondary" id="details-back-btn">
+            Back to Previous View
+          </button>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div id="event-details-root"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <a class="brand-wordmark" href="index.html">Gatherly</a>
+            <p class="lead-copy">
+              Independent conferences, hands-on workshops, and practitioner roundtables curated across
+              India and online.
+            </p>
+          </div>
+          <div class="footer-links-wrap">
+            <div class="footer-col">
+              <h3>Discover</h3>
+              <ul>
+                <li><a href="events.html">Explore Events</a></li>
+                <li><a href="events.html?kind=workshop">Workshops</a></li>
+                <li><a href="events.html?category=Design">Design Track</a></li>
+                <li><a href="events.html?category=Technology">Technology Track</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3>Participants</h3>
+              <ul>
+                <li><a href="register.html">Register Now</a></li>
+                <li><a href="my-registrations.html">My Registrations</a></li>
+                <li><a href="event-details.html">Featured Program</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3>Organization</h3>
+              <ul>
+                <li><a href="about.html">About Gatherly</a></li>
+                <li><a href="contact.html">Contact &amp; Host</a></li>
+                <li><a href="contact.html?inquiry=host">Host an Event</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Gatherly Events &amp; Workshops. All rights reserved.</p>
+          <p>Frontend Portal Demonstration — Native HTML5, CSS3 &amp; Vanilla JavaScript</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/events.js" defer></script>
+    <script src="js/registration.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Gatherly — Events &amp; Workshops Portal</title>
+    <meta
+      name="description"
+      content="Learn about Gatherly's editorial mission, practitioner-led conference formats, and community standards."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/gatherly-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-wordmark" href="index.html">Gatherly</a>
+
+        <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="index.html">Home</a></li>
+            <li><a class="nav-link" href="events.html">Explore Events</a></li>
+            <li><a class="nav-link" href="events.html?kind=workshop">Workshops</a></li>
+            <li><a class="nav-link" href="about.html" aria-current="page">About</a></li>
+            <li><a class="nav-link" href="contact.html">Contact</a></li>
+            <li><a class="nav-link" href="my-registrations.html">My Registrations</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="btn btn-ghost"
+            id="theme-toggle-btn"
+            aria-pressed="false"
+            aria-label="Toggle color theme"
+          >
+            Dark Mode
+          </button>
+          <a class="btn btn-primary" href="register.html">Register Now</a>
+          <button
+            type="button"
+            class="nav-toggle"
+            id="mobile-nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div
+      id="offline-status-banner"
+      class="container notice-banner notice-warning hidden"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <main id="main-content">
+      <section class="page-banner">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">About Gatherly</span>
+          </nav>
+          <h1>An independent editorial home for live learning.</h1>
+          <p class="lead-copy">
+            Gatherly produces small-cohort studio workshops, architectural colloquia, and technical
+            roundtables built around thoughtful conversation rather than sponsor-driven stages.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="two-col-split">
+            <article class="info-panel">
+              <span class="eyebrow">Our Mission</span>
+              <h2>Replace passive slide decks with tactile critique</h2>
+              <p>
+                Most industry conferences optimize for auditorium headcount. Gatherly works in the
+                opposite direction: every workshop begins with a clear syllabus, capped tables, and
+                time set aside for participants to share unfinished work and receive direct feedback.
+              </p>
+              <p>
+                Whether examining broadsheet typography in Bengaluru or distributed backpressure in
+                Mumbai, our goal is measurable skill transfer you can apply the Monday after attending.
+              </p>
+            </article>
+
+            <article class="info-panel">
+              <span class="eyebrow">Our Vision</span>
+              <h2>Regional craft hubs connected through open standards</h2>
+              <p>
+                We host physical gatherings in quiet, daylight-filled spaces across Bengaluru, Mumbai,
+                New Delhi, and Pune while pairing them with accessible online broadcasts for remote
+                teams and independent builders across South Asia.
+              </p>
+              <p>
+                Every participant experience—from discovering schedules to reserving seats—is engineered
+                for speed, semantic accessibility, and transparent pricing.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-surface" aria-labelledby="formats-table-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <span class="eyebrow">Program Architecture</span>
+              <h2 id="formats-table-heading">How Gatherly session formats compare</h2>
+              <p>Choose the structure that matches your learning goals and preferred group size.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Comparison of Gatherly event and workshop formats</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Format</th>
+                  <th scope="col">Typical Capacity</th>
+                  <th scope="col">Duration</th>
+                  <th scope="col">Primary Activity</th>
+                  <th scope="col">Delivery</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Studio Workshop</th>
+                  <td class="tabular-num">14 – 24 seats</td>
+                  <td>Full Day (6–7 hrs)</td>
+                  <td>Hands-on exercises &amp; table critique</td>
+                  <td>In-Person Studio</td>
+                </tr>
+                <tr>
+                  <th scope="row">Technical Colloquium</th>
+                  <td class="tabular-num">40 – 80 seats</td>
+                  <td>Full Day (6–8 hrs)</td>
+                  <td>Architecture talks &amp; failure simulations</td>
+                  <td>In-Person Auditorium</td>
+                </tr>
+                <tr>
+                  <th scope="row">Online Craft Lab</th>
+                  <td class="tabular-num">60 – 120 seats</td>
+                  <td>Half Day (4–5 hrs)</td>
+                  <td>Live coding, breakout critiques &amp; Q&amp;A</td>
+                  <td>Live Interactive Stream</td>
+                </tr>
+                <tr>
+                  <th scope="row">Annual Symposium</th>
+                  <td class="tabular-num">250 seats</td>
+                  <td>Full Day (9 hrs)</td>
+                  <td>Cross-disciplinary keynotes &amp; roundtables</td>
+                  <td>Hybrid (Bengaluru + Online)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight" aria-labelledby="about-connect-heading">
+        <div class="container">
+          <div class="two-col-split">
+            <div>
+              <h2 id="about-connect-heading">Connect with our editorial desk</h2>
+              <p class="lead-copy">
+                Interested in proposing a workshop syllabus, offering a studio venue, or requesting
+                team passes? Reach out via our contact desk or follow our seasonal dispatches.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="contact.html">Contact &amp; Host Inquiries</a>
+                <a class="btn btn-secondary" href="events.html">Explore Upcoming Events</a>
+              </div>
+            </div>
+
+            <div class="info-panel">
+              <h3>Social &amp; Editorial Channels</h3>
+              <p>Follow speaker essays, venue notes, and session announcements.</p>
+              <ul class="social-links">
+                <li><a href="contact.html?inquiry=newsletter">Monthly Dispatch</a></li>
+                <li><a href="events.html">Program Calendar</a></li>
+                <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub Open Syllabi</a></li>
+                <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn Community</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <a class="brand-wordmark" href="index.html">Gatherly</a>
+            <p class="lead-copy">
+              Independent conferences, hands-on workshops, and practitioner roundtables curated across
+              India and online.
+            </p>
+          </div>
+          <div class="footer-links-wrap">
+            <div class="footer-col">
+              <h3>Discover</h3>
+              <ul>
+                <li><a href="events.html">Explore Events</a></li>
+                <li><a href="events.html?kind=workshop">Workshops</a></li>
+                <li><a href="events.html?category=Design">Design Track</a></li>
+                <li><a href="events.html?category=Technology">Technology Track</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3>Participants</h3>
+              <ul>
+                <li><a href="register.html">Register Now</a></li>
+                <li><a href="my-registrations.html">My Registrations</a></li>
+                <li><a href="event-details.html">Featured Program</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3>Organization</h3>
+              <ul>
+                <li><a href="about.html">About Gatherly</a></li>
+                <li><a href="contact.html">Contact &amp; Host</a></li>
+                <li><a href="contact.html?inquiry=host">Host an Event</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Gatherly Events &amp; Workshops. All rights reserved.</p>
+          <p>Frontend Portal Demonstration — Native HTML5, CSS3 &amp; Vanilla JavaScript</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/events.js" defer></script>
+    <script src="js/registration.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

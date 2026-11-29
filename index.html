@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gatherly — Events &amp; Workshops Portal</title>
+    <meta
+      name="description"
+      content="Discover curated creative, engineering, design, and leadership events and workshops across India and live online."
+    />
+    <meta property="og:title" content="Gatherly — Events &amp; Workshops Portal" />
+    <meta
+      property="og:description"
+      content="Discover curated creative, engineering, design, and leadership events and workshops across India and live online."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/gatherly-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-wordmark" href="index.html">Gatherly</a>
+
+        <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
+            <li><a class="nav-link" href="events.html">Explore Events</a></li>
+            <li><a class="nav-link" href="events.html?kind=workshop">Workshops</a></li>
+            <li><a class="nav-link" href="about.html">About</a></li>
+            <li><a class="nav-link" href="contact.html">Contact</a></li>
+            <li><a class="nav-link" href="my-registrations.html">My Registrations</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="btn btn-ghost"
+            id="theme-toggle-btn"
+            aria-pressed="false"
+            aria-label="Toggle color theme"
+          >
+            Dark Mode
+          </button>
+          <a class="btn btn-primary" href="register.html">Register Now</a>
+          <button
+            type="button"
+            class="nav-toggle"
+            id="mobile-nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div
+      id="offline-status-banner"
+      class="container notice-banner notice-warning hidden"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="eyebrow">Winter 2026 — Spring 2027 Program</span>
+              <h1>Curated gatherings for builders, designers, and independent thinkers.</h1>
+              <p class="lead-copy">
+                Intimate studio workshops, technical colloquia, and practitioner roundtables hosted in
+                Bengaluru, Mumbai, New Delhi, Pune, and live interactive streams.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="events.html">Explore Events</a>
+                <a class="btn btn-secondary" href="contact.html?inquiry=host">Host an Event</a>
+              </div>
+            </div>
+
+            <figure class="hero-media">
+              <img
+                src="assets/images/hero-symposium.jpg"
+                alt="Speaker addressing an audience of practitioners inside a sunlit oak-paneled symposium hall"
+                referrerpolicy="no-referrer"
+              />
+              <figcaption class="hero-caption">
+                Annual Creative &amp; Engineering Symposium — Main Auditorium, Bengaluru
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="metrics-strip" aria-label="Program overview">
+            <div class="metric-cell">
+              <span class="metric-value tabular-num">9</span>
+              <span class="metric-label">Scheduled Season Sessions</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-value tabular-num">6</span>
+              <span class="metric-label">Curated Practice Tracks</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-value tabular-num">4 + Online</span>
+              <span class="metric-label">Cities &amp; Interactive Streams</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-value tabular-num">14–250</span>
+              <span class="metric-label">Small-Group &amp; Hall Capacities</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Upcoming Events -->
+      <section class="section section-bordered" aria-labelledby="featured-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <span class="eyebrow">Editorial Highlights</span>
+              <h2 id="featured-heading">Featured Upcoming Events</h2>
+              <p>Flagship colloquia and studio intensives opening for seat reservations this season.</p>
+            </div>
+            <a class="btn btn-secondary" href="events.html">View All Events</a>
+          </div>
+
+          <div id="homepage-featured-events"></div>
+        </div>
+      </section>
+
+      <!-- Popular Workshops -->
+      <section class="section section-surface" aria-labelledby="workshops-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <span class="eyebrow">Hands-On Practicums</span>
+              <h2 id="workshops-heading">Popular Workshops</h2>
+              <p>Small-table sessions led by working practitioners with direct critique and exercises.</p>
+            </div>
+            <a class="btn btn-secondary" href="events.html?kind=workshop">Browse All Workshops</a>
+          </div>
+
+          <div id="homepage-workshops-grid"></div>
+        </div>
+      </section>
+
+      <!-- Categories & Meaningful Inline SVG Season Map -->
+      <section class="section" aria-labelledby="categories-heading">
+        <div class="container">
+          <div class="categories-layout">
+            <div>
+              <span class="eyebrow">Browse by Discipline</span>
+              <h2 id="categories-heading">Six focused tracks across craft and strategy</h2>
+              <p class="lead-copy">
+                Select a discipline to filter upcoming sessions, inspect instructor syllabi, and compare in-person or online seats.
+              </p>
+
+              <div class="category-list">
+                <a class="category-item" href="events.html?category=Technology">
+                  <span class="category-name">Technology</span>
+                  <span class="category-note">Distributed systems, web standards, accessibility</span>
+                </a>
+                <a class="category-item" href="events.html?category=Business">
+                  <span class="category-name">Business</span>
+                  <span class="category-note">Unit economics, pricing, founder governance</span>
+                </a>
+                <a class="category-item" href="events.html?category=Design">
+                  <span class="category-name">Design</span>
+                  <span class="category-note">Editorial typography, grids, spatial interfaces</span>
+                </a>
+                <a class="category-item" href="events.html?category=Photography">
+                  <span class="category-name">Photography</span>
+                  <span class="category-note">Medium-format portraiture, daylight, sequencing</span>
+                </a>
+                <a class="category-item" href="events.html?category=Marketing">
+                  <span class="category-name">Marketing</span>
+                  <span class="category-note">Brand editorial, launch narratives, community</span>
+                </a>
+                <a class="category-item" href="events.html?category=Personal%20Development">
+                  <span class="category-name">Personal Development</span>
+                  <span class="category-note">Deep work, cognitive ergonomics, leadership</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Meaningful Custom Inline SVG Visual: Seasonal Program Cadence -->
+            <div class="svg-showcase-box">
+              <svg
+                class="seasonal-svg"
+                viewBox="0 0 560 340"
+                role="img"
+                aria-labelledby="svg-timeline-title svg-timeline-desc"
+              >
+                <title id="svg-timeline-title">Gatherly Winter 2026 to Spring 2027 Program Cadence</title>
+                <desc id="svg-timeline-desc">
+                  Diagram mapping three monthly chapters: December 2026 Studio Foundations in Bengaluru and Mumbai,
+                  January 2027 Strategy and Craft Online and in Delhi/Pune, and February 2027 Flagship Colloquia.
+                </desc>
+                <rect x="0" y="0" width="560" height="340" rx="8" fill="none" />
+                <text x="20" y="34" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="600" fill="currentColor">
+                  Seasonal Program Cadence
+                </text>
+                <text x="20" y="56" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#747474">
+                  December 2026 — February 2027 · 9 Curated Gatherings
+                </text>
+                <line x1="20" y1="74" x2="540" y2="74" stroke="#C5C1B8" stroke-width="1" />
+
+                <!-- Horizontal timeline axis -->
+                <line x1="48" y1="168" x2="512" y2="168" stroke="#3157D5" stroke-width="2" />
+
+                <!-- Node 1: Dec 2026 -->
+                <circle cx="96" cy="168" r="9" fill="#3157D5" />
+                <circle cx="96" cy="168" r="4" fill="#FFFFFF" />
+                <text x="48" y="114" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#3157D5">
+                  DEC 2026
+                </text>
+                <text x="48" y="134" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="currentColor">
+                  Studio Foundations
+                </text>
+                <text x="48" y="202" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#747474">
+                  Typography Workshop
+                </text>
+                <text x="48" y="220" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#747474">
+                  Distributed Systems
+                </text>
+                <text x="48" y="238" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#747474">
+                  Portrait Masterclass
+                </text>
+
+                <!-- Node 2: Jan 2027 -->
+                <circle cx="280" cy="168" r="9" fill="#F08B73" />
+                <circle cx="280" cy="168" r="4" fill="#202124" />
+                <text x="220" y="114" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#3157D5">
+                  JAN 2027
+                </text>
+                <text x="220" y="134" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="currentColor">
+                  Practice &amp; Strategy
+                </text>
+                <text x="220" y="202" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#747474">
+                  Founders Roundtable
+                </text>
+                <text x="220" y="220" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#747474">
+                  Brand Narrative Lab
+                </text>
+                <text x="220" y="238" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#747474">
+                  Deep Work &amp; Web Craft
+                </text>
+
+                <!-- Node 3: Feb 2027 -->
+                <circle cx="464" cy="168" r="9" fill="#3157D5" />
+                <circle cx="464" cy="168" r="4" fill="#FFFFFF" />
+                <text x="404" y="114" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#3157D5">
+                  FEB 2027
+                </text>
+                <text x="404" y="134" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="currentColor">
+                  Annual Colloquia
+                </text>
+                <text x="404" y="202" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#747474">
+                  Spatial Interfaces
+                </text>
+                <text x="404" y="220" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#747474">
+                  Annual Symposium
+                </text>
+                <text x="404" y="238" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#747474">
+                  Bengaluru + Livestream
+                </text>
+
+                <!-- Footer Legend inside SVG -->
+                <line x1="20" y1="282" x2="540" y2="282" stroke="#DDDAD3" stroke-width="1" />
+                <circle cx="30" cy="308" r="5" fill="#3157D5" />
+                <text x="44" y="312" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#747474">
+                  In-Person &amp; Hybrid Colloquia
+                </text>
+                <circle cx="246" cy="308" r="5" fill="#F08B73" />
+                <text x="260" y="312" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#747474">
+                  Small-Cohort Workshops &amp; Labs
+                </text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Attend Section -->
+      <section class="section section-surface" aria-labelledby="why-attend-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <span class="eyebrow">Why Practitioners Attend</span>
+              <h2 id="why-attend-heading">Designed for depth, not crowded expo booths</h2>
+              <p>Every Gatherly session is structured around practical critique, clear syllabi, and peer exchange.</p>
+            </div>
+          </div>
+
+          <div class="numbered-grid">
+            <article class="numbered-item">
+              <span class="numbered-index">01</span>
+              <h3>Published syllabi before you reserve</h3>
+              <p>
+                Inspect exact session timetables, learning outcomes, and seat counts ahead of time so
+                you know precisely what each workshop covers.
+              </p>
+            </article>
+            <article class="numbered-item">
+              <span class="numbered-index">02</span>
+              <h3>Practitioner-led rooms, capped for dialogue</h3>
+              <p>
+                Workshops limit enrollment between 14 and 45 participants so instructors review real
+                portfolios, system diagrams, and campaign drafts directly.
+              </p>
+            </article>
+            <article class="numbered-item">
+              <span class="numbered-index">03</span>
+              <h3>In-person studios and live online access</h3>
+              <p>
+                Join architectural venues across Bengaluru, Mumbai, New Delhi, and Pune, or attend
+                interactive remote workshops from anywhere.
+              </p>
+            </article>
+            <article class="numbered-item">
+              <span class="numbered-index">04</span>
+              <h3>Transparent registration &amp; local draft recovery</h3>
+              <p>
+                Save multi-field registration drafts across your browser session and manage saved
+                bookings cleanly from My Registrations.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Speakers -->
+      <section class="section" aria-labelledby="speakers-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <span class="eyebrow">Winter Faculty</span>
+              <h2 id="speakers-heading">Featured Speakers &amp; Instructors</h2>
+              <p>Working directors, staff engineers, and independent researchers leading this season's program.</p>
+            </div>
+          </div>
+
+          <div class="speakers-grid">
+            <article class="speaker-card">
+              <div class="speaker-monogram" aria-hidden="true">MK</div>
+              <h3>Meera Kulkarni</h3>
+              <p class="speaker-role">Editorial Director, Monolith Press</p>
+              <p>Leads publication systems and typographic workshops across Bengaluru and Zurich.</p>
+            </article>
+            <article class="speaker-card">
+              <div class="speaker-monogram" aria-hidden="true">AS</div>
+              <h3>Arvind Subramanian</h3>
+              <p class="speaker-role">Principal Architect, Veridian Cloud</p>
+              <p>Specializes in resilient distributed ledgers, backpressure, and operational reviews.</p>
+            </article>
+            <article class="speaker-card">
+              <div class="speaker-monogram" aria-hidden="true">NS</div>
+              <h3>Nandita Sen</h3>
+              <p class="speaker-role">Documentary Photographer</p>
+              <p>Exhibited portraitist focusing on natural daylight, contact sheets, and visual narrative.</p>
+            </article>
+            <article class="speaker-card">
+              <div class="speaker-monogram" aria-hidden="true">PN</div>
+              <h3>Priya Natarajan</h3>
+              <p class="speaker-role">Staff Accessibility Engineer</p>
+              <p>Audits public-interest web platforms and teaches native semantic HTML and WCAG practices.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="section section-surface" aria-labelledby="testimonials-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <span class="eyebrow">Alumni Notes</span>
+              <h2 id="testimonials-heading">What past participants changed after attending</h2>
+            </div>
+          </div>
+
+          <div class="testimonials-grid">
+            <article class="testimonial-card">
+              <blockquote class="testimonial-quote">
+                “Before the typography workshop, our design handoffs relied on ad-hoc Figma tweaks.
+                Within three weeks of returning, our team unified our broadsheet and web grid system.”
+              </blockquote>
+              <div class="testimonial-author">
+                <strong>Raghavendra Iyer</strong>
+                <span>Lead Product Designer, Kaveri Press · Attended Dec 2025</span>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <blockquote class="testimonial-quote">
+                “The Distributed Systems failure simulation forced us to test timeout cascades we had
+                ignored for months. We eliminated two recurring pager incidents the following quarter.”
+              </blockquote>
+              <div class="testimonial-author">
+                <strong>Shruti Deshmukh</strong>
+                <span>Senior Backend Engineer, FinLedger · Attended Jan 2026</span>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <blockquote class="testimonial-quote">
+                “An unhurried, deeply practical room. The founder roundtable pricing teardown helped
+                us restructure our annual B2B tiers and raise net retention by 14% over two quarters.”
+              </blockquote>
+              <div class="testimonial-author">
+                <strong>Siddharth Menon</strong>
+                <span>Co-Founder, Northstar Telemetry · Attended Feb 2026</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONLY jQuery-Powered Component: Accessible FAQ Accordion -->
+      <section class="section" aria-labelledby="faq-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <span class="eyebrow">Participant Guide</span>
+              <h2 id="faq-heading">Frequently Asked Questions</h2>
+              <p>Everything you need to know about reservations, formats, and local browser demo storage.</p>
+            </div>
+          </div>
+
+          <div class="faq-list" id="faq-accordion">
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger js-faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-1"
+                  id="faq-btn-1"
+                >
+                  <span>How do seat reservations and confirmation IDs work on Gatherly?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div id="faq-panel-1" class="faq-panel" role="region" aria-labelledby="faq-btn-1" hidden>
+                <p>
+                  Select an available event on the Register page, complete the validated registration
+                  form, and submit to receive an instant Confirmation ID (such as GTH-2026-4821). In
+                  this frontend demonstration, bookings are saved securely in your browser's localStorage.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger js-faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-2"
+                  id="faq-btn-2"
+                >
+                  <span>Are my partial form entries preserved if I switch pages?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div id="faq-panel-2" class="faq-panel" role="region" aria-labelledby="faq-btn-2" hidden>
+                <p>
+                  Yes. Non-sensitive registration fields (name, email, mobile number, event selection,
+                  seat count, and dietary preferences) are saved in sessionStorage as you type. For your
+                  security, passwords are never stored in browser storage.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger js-faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-3"
+                  id="faq-btn-3"
+                >
+                  <span>What is the difference between Online and Offline events?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div id="faq-panel-3" class="faq-panel" role="region" aria-labelledby="faq-btn-3" hidden>
+                <p>
+                  Offline sessions take place in physical studios and auditoriums across Bengaluru,
+                  Mumbai, New Delhi, and Pune with printed materials and refreshments. Online sessions
+                  are live interactive broadcasts with Q&amp;A and shared exercise rooms.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger js-faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-4"
+                  id="faq-btn-4"
+                >
+                  <span>Does this portal process real payments or send confirmation emails?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div id="faq-panel-4" class="faq-panel" role="region" aria-labelledby="faq-btn-4" hidden>
+                <p>
+                  No. Gatherly runs entirely in native browser technologies (HTML5, CSS3, ES6+ JavaScript,
+                  and local JSON). Payment status on My Registrations is clearly labeled as a simulated
+                  demonstration state, and no server-side emails or charges are triggered.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter Subscription -->
+      <section class="section section-tight section-bordered" aria-labelledby="newsletter-heading">
+        <div class="container">
+          <div class="newsletter-box">
+            <div>
+              <span class="eyebrow">Seasonal Dispatch</span>
+              <h2 id="newsletter-heading">Receive monthly workshop announcements</h2>
+              <p>
+                One concise dispatch per month listing newly opened studio cohorts, speaker essays, and
+                remaining seats.
+              </p>
+            </div>
+
+            <form id="newsletter-form" novalidate>
+              <div class="newsletter-form">
+                <div class="newsletter-input-wrap">
+                  <label class="sr-only" for="newsletter-email">Email address</label>
+                  <input
+                    class="form-control"
+                    type="email"
+                    id="newsletter-email"
+                    name="newsletterEmail"
+                    placeholder="you@studio.in"
+                    autocomplete="email"
+                    aria-describedby="newsletter-error"
+                  />
+                  <span class="field-error" id="newsletter-error" role="alert"></span>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Dispatch Preference</button>
+              </div>
+              <p
+                id="newsletter-success"
+                class="notice-banner notice-success hidden"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <a class="brand-wordmark" href="index.html">Gatherly</a>
+            <p class="lead-copy">
+              Independent conferences, hands-on workshops, and practitioner roundtables curated across
+              India and online.
+            </p>
+          </div>
+
+          <div class="footer-links-wrap">
+            <div class="footer-col">
+              <h3>Discover</h3>
+              <ul>
+                <li><a href="events.html">Explore Events</a></li>
+                <li><a href="events.html?kind=workshop">Workshops</a></li>
+                <li><a href="events.html?category=Design">Design Track</a></li>
+                <li><a href="events.html?category=Technology">Technology Track</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3>Participants</h3>
+              <ul>
+                <li><a href="register.html">Register Now</a></li>
+                <li><a href="my-registrations.html">My Registrations</a></li>
+                <li><a href="event-details.html">Featured Program</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3>Organization</h3>
+              <ul>
+                <li><a href="about.html">About Gatherly</a></li>
+                <li><a href="contact.html">Contact &amp; Host</a></li>
+                <li><a href="contact.html?inquiry=host">Host an Event</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Gatherly Events &amp; Workshops. All rights reserved.</p>
+          <p>Frontend Portal Demonstration — Native HTML5, CSS3 &amp; Vanilla JavaScript</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/vendor/jquery.min.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/events.js" defer></script>
+    <script src="js/registration.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/jquery-component.js" defer></script>
+  </body>
+</html>
